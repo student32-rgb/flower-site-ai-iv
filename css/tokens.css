@@ -1,0 +1,52 @@
+/* Ботанічний сад «Квітуча долина» — змінні дизайну (кольори, відступи, шрифти).
+   Змініть значення тут — і вони оновляться на всьому сайті. */
+:root {
+  /* Кольори */
+  --brand: #1f4d3a;          /* темна зелень: шапка, підвал, перший екран */
+  --brand-deep: #163829;
+  --leaf: #3f7d4e;           /* зелень листя: кнопки, акценти */
+  --leaf-soft: #a9c9a4;
+  --blossom: #c8577a;        /* колір квітки: другорядний акцент */
+  --sun: #e8b44a;            /* сонячний: дрібні деталі */
+  --ink: #1e2a22;            /* основний текст */
+  --ink-muted: #56645a;
+  --surface: #ffffff;
+  --bg: #fbf9f3;             /* кремовий фон сторінки */
+  --tint: #eef3e8;           /* світло-зелений фон розділів */
+  --tint-strong: #dde8d5;
+  --on-brand: #ffffff;
+  --on-brand-muted: #cfe0cc;
+  --line: #cddbc6;
+  --error: #b3261e;
+  --focus: #c8577a;
+
+  /* Тіні й радіуси */
+  --shadow-card: 0 1px 2px rgba(22, 56, 41, .08), 0 8px 24px rgba(22, 56, 41, .08);
+  --shadow-card-hover: 0 2px 4px rgba(22, 56, 41, .1), 0 14px 32px rgba(22, 56, 41, .14);
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  /* Відступи */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  /* Розміри */
+  --container-max: 1200px;
+  --measure: 640px;
+  --tap-min: 48px;
+  --control-height: 52px;
+  --header-height: 76px;
+
+  /* Шрифти */
+  --font-serif: "Lora", Georgia, "Times New Roman", serif;
+  --font-sans: "Nunito Sans", "Segoe UI", Arial, sans-serif;
+}

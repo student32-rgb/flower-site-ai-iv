@@ -1,0 +1,429 @@
+/* Ботанічний сад «Квітуча долина» — стилі сторінки.
+   Змінні (кольори, відступи, шрифти) — у css/tokens.css. */
+
+/* ============ Основа ============ */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-height) + var(--space-4)); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--leaf); text-underline-offset: 4px; }
+a:hover { color: var(--brand); }
+h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.2; margin: 0; color: var(--brand); }
+p { margin: 0 0 var(--space-3); }
+p:last-child { margin-bottom: 0; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+main:focus { outline: none; }
+[hidden] { display: none !important; }
+
+.ico { width: 20px; height: 20px; flex: none; }
+.ico--lg { width: 32px; height: 32px; }
+
+.skip {
+  position: absolute; left: var(--space-4); top: -100px; z-index: 100;
+  background: var(--surface); color: var(--brand); padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm); font-weight: 700;
+}
+.skip:focus { top: var(--space-4); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.container { max-width: var(--container-max); margin: 0 auto; padding: 0 var(--space-5); }
+
+/* Позначка «заглушка» — приберіть, коли тексти будуть остаточні */
+.placeholder-tag {
+  display: inline-block; align-self: flex-start;
+  font-size: 13px; font-weight: 700; letter-spacing: .02em;
+  color: #7a5a12; background: #fbecc8; border: 1px dashed #d9a93a;
+  padding: 2px 10px; border-radius: var(--radius-pill);
+}
+
+/* ============ Кнопки ============ */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: var(--tap-min); padding: 0 var(--space-5);
+  font: 700 17px/1.2 var(--font-sans); text-decoration: none; text-align: center;
+  border: 2px solid transparent; border-radius: var(--radius-pill); cursor: pointer;
+  transition: background-color .2s, color .2s, border-color .2s, transform .2s;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn--primary { background: var(--leaf); color: var(--on-brand); }
+.btn--primary:hover { background: var(--brand); color: var(--on-brand); }
+.btn--secondary { background: transparent; color: var(--leaf); border-color: var(--leaf); }
+.btn--secondary:hover { background: var(--leaf); color: var(--on-brand); }
+.btn--light { background: var(--surface); color: var(--brand); }
+.btn--light:hover { background: var(--tint); color: var(--brand); }
+.btn--ghost { background: transparent; color: var(--on-brand); border-color: rgba(255,255,255,.6); }
+.btn--ghost:hover { background: rgba(255,255,255,.12); color: var(--on-brand); border-color: var(--on-brand); }
+.btn--block { width: 100%; }
+.btn[aria-disabled="true"] { background: var(--tint-strong); color: var(--ink-muted); cursor: default; transform: none; }
+
+/* ============ 1. Шапка ============ */
+.header {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--brand); color: var(--on-brand);
+  box-shadow: 0 2px 12px rgba(0,0,0,.12);
+}
+.header__inner {
+  max-width: var(--container-max); margin: 0 auto; padding: 0 var(--space-5);
+  min-height: var(--header-height);
+  display: flex; align-items: center; gap: var(--space-5);
+}
+.logo {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  color: var(--on-brand); text-decoration: none;
+  font: 600 21px/1.15 var(--font-serif);
+}
+.logo:hover { color: var(--on-brand); }
+.logo .ico--lg { color: var(--leaf-soft); }
+.nav { display: flex; gap: var(--space-1); margin-left: auto; }
+.nav a, .mobile-nav a {
+  color: var(--on-brand-muted); text-decoration: none; font-weight: 600;
+  padding: var(--space-2) var(--space-3); border-radius: var(--radius-pill);
+}
+.nav a:hover { color: var(--on-brand); background: rgba(255,255,255,.08); }
+.nav a[aria-current="true"] { color: var(--brand); background: var(--leaf-soft); }
+.header__cta { flex: none; }
+
+/* Перемикач мови UA / EN (шапка й підвал) */
+.lang { display: flex; gap: 2px; padding: 3px; flex: none; border-radius: var(--radius-pill); background: rgba(255,255,255,.08); }
+.lang a {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 40px;
+  padding: 0 var(--space-2); border-radius: var(--radius-pill);
+  color: var(--on-brand-muted); font-size: 14px; font-weight: 800; letter-spacing: .04em; text-decoration: none;
+}
+.lang a:hover { color: var(--on-brand); background: rgba(255,255,255,.1); }
+.lang a[aria-current="page"] { background: var(--leaf-soft); color: var(--brand); }
+.menu-btn { display: none; }
+.mobile-nav {
+  display: flex; flex-direction: column; gap: var(--space-1);
+  padding: var(--space-2) var(--space-5) var(--space-5);
+  border-top: 1px solid rgba(255,255,255,.15);
+}
+.mobile-nav a { padding: var(--space-3) var(--space-3); color: var(--on-brand); }
+.mobile-nav a[aria-current="true"] { background: rgba(255,255,255,.12); }
+
+/* ============ 2. Перший екран ============ */
+.hero {
+  position: relative; overflow: hidden;
+  background:
+    radial-gradient(1200px 500px at 85% 10%, rgba(169, 201, 164, .25), transparent 60%),
+    linear-gradient(180deg, var(--brand) 0%, var(--brand-deep) 100%);
+  color: var(--on-brand);
+}
+.hero__grid {
+  max-width: var(--container-max); margin: 0 auto;
+  padding: var(--space-9) var(--space-5);
+  display: grid; grid-template-columns: 1.15fr .85fr; gap: var(--space-7); align-items: center;
+}
+.hero__kicker {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  color: var(--leaf-soft); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 14px;
+  margin-bottom: var(--space-4);
+}
+.hero__title { color: var(--on-brand); font-size: clamp(38px, 6vw, 64px); margin-bottom: var(--space-3); }
+.hero__title em { font-style: italic; color: var(--leaf-soft); }
+.hero__slogan {
+  display: flex; align-items: center; gap: var(--space-3);
+  margin-bottom: var(--space-5);
+  font: italic 500 clamp(22px, 2.6vw, 28px)/1.3 var(--font-serif); color: var(--leaf-soft);
+}
+.hero__slogan::before { content: ""; flex: none; width: 32px; height: 2px; border-radius: 2px; background: var(--blossom); }
+.hero__lead { font-size: 20px; color: var(--on-brand-muted); max-width: 560px; }
+.hero .placeholder-tag { margin-top: var(--space-2); }
+.hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
+.hero__art { position: relative; }
+.hero__art svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 20px 40px rgba(0,0,0,.25)); }
+.hero__art .sway { transform-origin: 50% 100%; animation: sway 6s ease-in-out infinite; }
+.hero__art .sway--2 { animation-duration: 7.5s; animation-delay: -2s; }
+.hero__art .sway--3 { animation-duration: 5.5s; animation-delay: -1s; }
+@keyframes sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+
+/* ============ 2а. Години роботи (анімація: паростки виростають, рядки з'являються) ============ */
+/* Плавний перехід: темна зелень першого екрана → колір неба з блоку погоди (--sky-a задає main[data-sky]) */
+.hours { background: linear-gradient(180deg, var(--brand-deep) 0%, var(--sky-a) 100%); color: #fff; }
+/* На екранах із масштабом 125–150% межі блоків припадають на дробовий піксель, і крізь шов просвічує
+   світлий фон сторінки (тонка світла лінія). Рядок годин лежить поверх сусідів і продовжує свої крайні кольори
+   на 4px угору й униз — кольори там такі самі, тож шов зникає. */
+.hero + .hours { position: relative; z-index: 2; box-shadow: 0 -4px 0 0 var(--brand-deep), 0 4px 0 0 var(--sky-a); }
+.hours__inner { display: flex; align-items: center; gap: var(--space-6); padding-top: var(--space-7); padding-bottom: var(--space-7); }
+.hours__sprouts { display: flex; align-items: flex-end; gap: var(--space-2); height: 64px; flex: none; }
+.hours__sprouts span {
+  display: block; width: 10px; border-radius: 10px 10px 2px 2px;
+  background: linear-gradient(to top, var(--leaf), var(--leaf-soft));
+  transform-origin: bottom; animation: grow 1.4s cubic-bezier(.2,.7,.3,1) backwards;
+}
+.hours__sprouts span:nth-child(1) { height: 30px; animation-delay: 0s; }
+.hours__sprouts span:nth-child(2) { height: 52px; animation-delay: .15s; }
+.hours__sprouts span:nth-child(3) { height: 64px; animation-delay: .3s; background: linear-gradient(to top, var(--leaf), var(--blossom)); }
+.hours__sprouts span:nth-child(4) { height: 44px; animation-delay: .45s; }
+.hours__sprouts span:nth-child(5) { height: 24px; animation-delay: .6s; }
+@keyframes grow { from { transform: scaleY(0); } }
+.hours__text { margin: 0; font: 600 28px/1.3 var(--font-serif); color: #fff; }
+.hours__line { display: block; animation: rise .6s ease-out backwards; }
+.hours__line:nth-child(1) { animation-delay: .3s; }
+.hours__line:nth-child(2) { animation-delay: .8s; }
+.hours__line:nth-child(3) { animation-delay: 1.3s; color: var(--leaf-soft); }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+
+/* ============ Розділи ============ */
+.section { padding: var(--space-9) 0; }
+.section--tint { background: var(--tint); }
+.head-row { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-4); margin-bottom: var(--space-7); }
+.section__head { max-width: var(--measure); }
+.section__title { font-size: clamp(32px, 4.5vw, 44px); margin-bottom: var(--space-3); }
+.section__title::after {
+  content: ""; display: block; width: 56px; height: 4px; margin-top: var(--space-3);
+  border-radius: 4px; background: linear-gradient(90deg, var(--leaf), var(--blossom));
+}
+.section__lead { color: var(--ink-muted); font-size: 19px; }
+
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); }
+
+/* ============ Картки ============ */
+.card {
+  display: flex; flex-direction: column;
+  background: var(--surface); border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card); overflow: hidden;
+  transition: box-shadow .25s, transform .25s;
+}
+.card:hover { box-shadow: var(--shadow-card-hover); transform: translateY(-3px); }
+.card__top {
+  display: flex; align-items: center; gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  background: var(--tint); color: var(--leaf);
+  font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+}
+.card__body { display: flex; flex-direction: column; flex: 1; padding: var(--space-5); }
+.card__title { font-size: 23px; margin-bottom: var(--space-3); }
+.card__latin { font-family: var(--font-serif); font-style: italic; color: var(--ink-muted); margin-bottom: var(--space-2); }
+.card__badge {
+  display: inline-flex; align-items: center; gap: var(--space-1); align-self: flex-start;
+  font-size: 14px; font-weight: 700; color: var(--blossom);
+  background: #f8e6ec; border-radius: var(--radius-pill); padding: 2px 12px; margin-bottom: var(--space-3);
+}
+.card__footer { margin-top: auto; padding-top: var(--space-5); display: flex; flex-direction: column; gap: var(--space-4); }
+.card__photo { aspect-ratio: 3 / 2; background: var(--tint-strong); overflow: hidden; }
+.card__photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+.card:hover .card__photo img { transform: scale(1.04); }
+/* Яку частину фото показувати в рамці, якщо головне не посередині (наприклад, вертикальне фото дерева) */
+.card__photo img.photo--bottom { object-position: 50% 88%; }
+.card__photo img.photo--top { object-position: 50% 12%; }
+
+.meta { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.meta li, .price { display: flex; align-items: flex-start; gap: var(--space-2); color: var(--ink); }
+.meta .ico, .price .ico { color: var(--leaf); margin-top: 4px; }
+.meta__label { font-weight: 700; }
+.price { margin: 0; font-size: 19px; }
+
+.more { display: flex; justify-content: center; margin-top: var(--space-7); }
+
+/* ============ 2б. Погода — у стилі погодного застосунку ============ */
+/* Небо залежить від погоди зараз: js/weather.js ставить main[data-sky].
+   Кольори задано на <main>, тож їх бачить і рядок годин роботи (плавний перехід від першого екрана). */
+main { --sky-a: #2f6f9f; --sky-b: #6aa6cf; }
+main[data-sky="clear"]   { --sky-a: #1b64a8; --sky-b: #4b9ad6; }
+main[data-sky="partly"]  { --sky-a: #2a6596; --sky-b: #6b9cc3; }
+main[data-sky="cloudy"]  { --sky-a: #46607a; --sky-b: #7c90a6; }
+main[data-sky="fog"]     { --sky-a: #59697a; --sky-b: #8c99a6; }
+main[data-sky="drizzle"],
+main[data-sky="rain"]    { --sky-a: #26395f; --sky-b: #4b6a95; }
+main[data-sky="snow"]    { --sky-a: #34557d; --sky-b: #7896ba; }
+main[data-sky="storm"]   { --sky-a: #221f3d; --sky-b: #4a3f6e; }
+.section--sky {
+  position: relative; color: #fff; /* без overflow:hidden — анімацію обрізає сам .weather__fx; так немає шва зверху */
+  background: linear-gradient(180deg, var(--sky-a) 0%, var(--sky-b) 100%);
+}
+.section--sky > .container { position: relative; z-index: 1; }
+.section--sky .section__title { color: #fff; }
+.section--sky .section__lead { color: rgba(255,255,255,.85); }
+.section--sky a { color: #fff; }
+.section--sky :focus-visible { outline-color: #fff; }
+
+/* Розкладка: велика картка «Зараз» + наступні дні */
+.weather__grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: var(--space-5); align-items: stretch; }
+.weather__now, .weather__day, .weather__loading, .weather__error, .weather__tip {
+  background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  border-radius: var(--radius-lg); text-shadow: 0 1px 2px rgba(0,0,0,.15);
+}
+.weather__now { display: flex; flex-direction: column; padding: var(--space-6); }
+.weather__now-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-2); }
+.weather__now-title { color: #fff; font-size: 22px; }
+.weather__now-date { margin: 0; color: rgba(255,255,255,.8); font-size: 15px; }
+.weather__now-main { display: flex; align-items: center; gap: var(--space-5); margin: var(--space-5) 0 var(--space-2); }
+.weather__now-icon { width: 96px; height: 96px; flex: none; color: #fff; animation: float 4s ease-in-out infinite; }
+.weather__now-icon--clear, .weather__now-icon--partly { color: #ffd76a; }
+.weather__now-icon--clear { animation: spin 24s linear infinite; }
+.weather__now-temp { margin: 0; font: 500 clamp(64px, 9vw, 96px)/1 var(--font-serif); letter-spacing: -.02em; }
+.weather__now-desc { margin: 0; font-size: 22px; font-weight: 700; }
+.weather__now-range { margin: var(--space-1) 0 0; color: rgba(255,255,255,.85); white-space: pre; }
+.weather__stats {
+  list-style: none; margin: auto 0 0; padding: var(--space-5) 0 0;
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-3) var(--space-5);
+}
+.weather__stats li { display: flex; flex-direction: column; padding-top: var(--space-3); border-top: 1px solid rgba(255,255,255,.25); }
+.weather__stat-label { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: rgba(255,255,255,.75); }
+.weather__stat-value { font-size: 22px; font-weight: 700; }
+
+.weather__days { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-4); }
+.weather__day { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; padding: var(--space-4) var(--space-3); }
+.weather__name { color: #fff; font-size: 20px; }
+.weather__date { margin: 0; font-size: 13px; color: rgba(255,255,255,.75); }
+.weather__icon { width: 46px; height: 46px; margin: var(--space-2) 0 var(--space-1); color: #fff; }
+.weather__icon--clear, .weather__icon--partly { color: #ffd76a; }
+.weather__desc { margin: 0; font-size: 14px; font-weight: 700; }
+.weather__temp { display: flex; gap: var(--space-2); align-items: baseline; margin: var(--space-1) 0 0; }
+.weather__max { font: 600 26px/1 var(--font-serif); }
+.weather__min { color: rgba(255,255,255,.7); font-size: 17px; }
+.weather__rain { display: flex; align-items: center; gap: 4px; margin: var(--space-1) 0 0; font-size: 14px; color: rgba(255,255,255,.85); }
+.weather__rain .ico { width: 15px; height: 15px; }
+
+.weather__loading, .weather__error {
+  grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: var(--space-2);
+  margin: 0; padding: var(--space-7) var(--space-4); text-align: center; font-weight: 600;
+}
+.weather__tip { display: flex; align-items: flex-start; gap: var(--space-2); margin: var(--space-5) 0 0; padding: var(--space-4) var(--space-5); font-weight: 600; border-radius: var(--radius-md); }
+.weather__tip .ico { margin-top: 4px; color: #c8f0c0; }
+.weather__tip a { white-space: nowrap; }
+.weather__source { margin: var(--space-3) 0 0; font-size: 13px; color: rgba(255,255,255,.75); }
+
+/* Анімація неба: краплі, сніжинки, хмари, сонце (див. js/weather.js) */
+/* top: 6px — край анімованого шару не має збігатися з межею блоку, інакше на екранах 125–150% видно світлий шов */
+.weather__fx { position: absolute; top: 6px; right: 0; bottom: 0; left: 0; overflow: hidden; pointer-events: none; }
+.fx-drop { position: absolute; top: -40px; width: 2px; height: 18px; border-radius: 2px; background: linear-gradient(transparent, rgba(255,255,255,.55)); animation: fx-fall linear infinite; }
+.fx-flake { position: absolute; top: -12px; border-radius: 50%; background: #fff; animation: fx-snow linear infinite; }
+.fx-sun { position: absolute; top: -160px; right: -120px; width: 480px; height: 480px; border-radius: 50%; background: radial-gradient(circle, rgba(255,226,140,.55) 0%, rgba(255,226,140,.18) 40%, transparent 70%); animation: fx-pulse 6s ease-in-out infinite; }
+.fx-cloud { position: absolute; width: 360px; height: 120px; border-radius: 120px; background: rgba(255,255,255,.16); filter: blur(18px); animation: fx-drift linear infinite; }
+.fx-cloud--1 { top: 8%; animation-duration: 60s; animation-delay: -10s; }
+.fx-cloud--2 { top: 45%; width: 460px; animation-duration: 80s; animation-delay: -45s; }
+.fx-cloud--3 { top: 75%; width: 300px; animation-duration: 70s; animation-delay: -25s; }
+.fx-flash { position: absolute; inset: 0; background: #fff; opacity: 0; animation: fx-flash 7s infinite; }
+@keyframes fx-fall { to { transform: translateY(1400px) translateX(-60px); } }
+@keyframes fx-snow { 0% { transform: translate(0, 0); } 50% { transform: translate(24px, 700px); } 100% { transform: translate(-12px, 1400px); } }
+@keyframes fx-pulse { 0%, 100% { transform: scale(1); opacity: .9; } 50% { transform: scale(1.08); opacity: 1; } }
+@keyframes fx-drift { from { transform: translateX(-500px); } to { transform: translateX(1800px); } }
+@keyframes fx-flash { 0%, 92%, 96%, 100% { opacity: 0; } 93% { opacity: .35; } 95% { opacity: .15; } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ============ Форма запису й контакти ============ */
+.signup { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); align-items: start; }
+.form { display: flex; flex-direction: column; gap: var(--space-5); }
+.field { display: flex; flex-direction: column; gap: var(--space-2); }
+.field__label { font-weight: 700; }
+.field__hint { font-size: 15px; color: var(--ink-muted); margin: 0; }
+.input, .select {
+  width: 100%; min-height: var(--control-height); padding: 0 var(--space-4);
+  font: 400 18px var(--font-sans); color: var(--ink);
+  background: var(--bg); border: 2px solid var(--line); border-radius: var(--radius-sm);
+  transition: border-color .2s, background-color .2s;
+}
+.input:hover, .select:hover { border-color: var(--leaf-soft); }
+.input:focus, .select:focus { outline: none; border-color: var(--leaf); background: var(--surface); box-shadow: 0 0 0 4px rgba(63, 125, 78, .18); }
+.input[readonly] { background: var(--tint); }
+.select-wrap { position: relative; }
+.select { appearance: none; padding-right: var(--space-7); cursor: pointer; }
+.select-wrap .ico { position: absolute; right: var(--space-4); top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--leaf); }
+.field--error .input, .field--error .select { border-color: var(--error); }
+.field__error { display: flex; gap: var(--space-2); align-items: flex-start; color: var(--error); font-weight: 700; font-size: 15px; margin: 0; }
+.field__error .ico { width: 18px; height: 18px; margin-top: 2px; }
+.form__fail {
+  display: flex; gap: var(--space-3); padding: var(--space-4);
+  border-radius: var(--radius-sm); background: #fbe9e7; color: var(--error); margin: 0;
+}
+.form__fail a { color: var(--error); font-weight: 700; }
+
+.success { display: flex; gap: var(--space-4); align-items: flex-start; padding: var(--space-5); border-radius: var(--radius-sm); background: var(--tint); }
+.success:focus { outline: 3px solid var(--leaf); outline-offset: 2px; }
+.success .ico--lg { color: var(--leaf); }
+.success__title { font: 600 24px var(--font-serif); color: var(--brand); margin-bottom: var(--space-1); }
+.again { margin-top: var(--space-4); }
+
+.contacts { display: flex; flex-direction: column; gap: var(--space-5); }
+.contacts__title { font-size: 28px; }
+.contacts__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-4); }
+.contacts__list li { display: flex; gap: var(--space-3); align-items: flex-start; }
+.contacts__list .ico { color: var(--leaf); margin-top: 4px; }
+.label { display: block; font-weight: 800; }
+.muted { color: var(--ink-muted); }
+.map { border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-card); aspect-ratio: 4 / 3; background: var(--tint-strong); }
+.map iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+/* Намальована схема саду замість карти */
+.map.scheme { margin: 0; aspect-ratio: 520 / 380; background: #efe7d4; }
+.scheme svg { width: 100%; height: 100%; display: block; }
+.scheme text { font-family: var(--font-sans); text-anchor: middle; }
+.scheme__labels text {
+  font-size: 15px; font-weight: 800; letter-spacing: .03em; fill: var(--brand-deep);
+  paint-order: stroke; stroke: rgba(255, 255, 255, .85); stroke-width: 3.5px; stroke-linejoin: round;
+}
+.scheme__labels .scheme__small { font-size: 13.5px; }
+.scheme__street { font-size: 13px; font-weight: 700; font-style: italic; fill: #8a7550; }
+.scheme__entrance { font-size: 13px; font-weight: 800; letter-spacing: .04em; fill: #fff; }
+.scheme__compass { font-size: 10px; font-weight: 800; fill: var(--blossom); }
+/* Підказка з назвою зони при наведенні; зона трохи світлішає */
+.scheme .zone { cursor: help; transition: filter .2s; }
+.scheme .zone:hover { filter: brightness(1.08) saturate(1.1); }
+/* Брижі на фонтані */
+.scheme__ripple { transform-box: fill-box; transform-origin: center; animation: ripple 2.6s ease-out infinite; }
+@keyframes ripple { from { transform: scale(.7); opacity: .9; } to { transform: scale(2.2); opacity: 0; } }
+
+/* ============ 8. Підвал ============ */
+.footer { background: var(--brand-deep); color: var(--on-brand-muted); }
+.footer__inner {
+  max-width: var(--container-max); margin: 0 auto; padding: var(--space-7) var(--space-5);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-5);
+}
+.footer__contacts { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); }
+.footer a { color: var(--on-brand); }
+.footer__copy { width: 100%; margin: 0; padding-top: var(--space-5); border-top: 1px solid rgba(255,255,255,.12); font-size: 15px; }
+
+/* ============ Адаптивність ============ */
+@media (max-width: 1100px) {
+  .nav { display: none; }
+  .header .lang { margin-left: auto; }
+  .menu-btn { display: inline-flex; }
+}
+@media (max-width: 479px) {
+  .menu-btn { padding: 0 var(--space-3); }
+  .menu-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (max-width: 1023px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .hero__grid { grid-template-columns: 1fr; padding-top: var(--space-8); padding-bottom: var(--space-8); }
+  .hero__art { max-width: 420px; }
+  .signup { grid-template-columns: 1fr; }
+  .weather__grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 767px) {
+  body { font-size: 17px; }
+  .container, .header__inner, .hero__grid, .footer__inner { padding-left: var(--space-4); padding-right: var(--space-4); }
+  .header__inner { gap: var(--space-3); min-height: 64px; }
+  .logo { font-size: 18px; }
+  .header__cta { display: none; }
+  .section { padding: var(--space-8) 0; }
+  .grid { grid-template-columns: 1fr; }
+  .weather__days { gap: var(--space-3); }
+  .weather__now { padding: var(--space-5); }
+  .weather__now-icon { width: 76px; height: 76px; }
+  .weather__stat-value { font-size: 19px; }
+  .head-row { flex-direction: column; margin-bottom: var(--space-6); }
+  .hero__actions .btn { flex: 1 1 100%; }
+  .hours__inner { gap: var(--space-4); }
+  .hours__sprouts { height: 48px; }
+  .hours__text { font-size: 22px; }
+  .card__body { padding: var(--space-4); }
+}
+
+/* «Зменшити рух»: без анімацій */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

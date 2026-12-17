@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blooming Valley Botanical Garden — tours, plant collection and workshops</title>
+  <meta name="description" content="Nature you can feel: garden and greenhouse tours, a collection of rare plants and workshops for children and adults at Blooming Valley Botanical Garden.">
+  <link rel="alternate" hreflang="uk" href="../index.html">
+  <link rel="alternate" hreflang="en" href="index.html">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/site.css">
+  <script src="../js/nav.js" defer></script>
+  <script src="../js/plants.js" defer></script>
+  <script src="../js/signup.js" defer></script>
+  <script src="../js/weather.js" defer></script>
+</head>
+<body>
+
+<!-- Icon set: used via <svg><use href="#i-..."/></svg> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
+    <symbol id="i-sprout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></symbol>
+    <symbol id="i-flower" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 9a3 3 0 1 1 3-3M15 12a3 3 0 1 1 3 3M12 15a3 3 0 1 1-3 3M9 12a3 3 0 1 1-3-3"/><path d="M12 9V7.5M15 12h1.5M12 15v1.5M9 12H7.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 11v2M13 17v2"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-loader" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-6.22-8.56"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9Z"/></symbol>
+    <symbol id="i-cloud-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2M4.9 4.9l1.4 1.4M20 12h2M19.1 4.9l-1.4 1.4M15.9 13A4 4 0 0 0 8.1 11"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/></symbol>
+    <symbol id="i-fog" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2"/><path d="M16 17H7M17 21H9"/></symbol>
+    <symbol id="i-rain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2"/><path d="M16 14v6M8 14v6M12 16v6"/></symbol>
+    <symbol id="i-snow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2"/><path d="M8 15h.01M8 19h.01M12 17h.01M12 21h.01M16 15h.01M16 19h.01"/></symbol>
+    <symbol id="i-storm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.3A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 0 9H17"/><path d="m13 12-3 5h4l-3 5"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></symbol>
+  </defs>
+</svg>
+
+<div id="top">
+<a class="skip" href="#main">Skip to main content</a>
+
+<!-- ============ 1. Header ============ -->
+<header class="header">
+  <div class="header__inner">
+    <a class="logo" href="#top" aria-label="Blooming Valley Botanical Garden — back to top">
+      <svg class="ico ico--lg" aria-hidden="true"><use href="#i-sprout"/></svg>
+      <span>Blooming Valley</span>
+    </a>
+    <nav class="nav" aria-label="Page sections">
+      <a href="#tours">Tours</a>
+      <a href="#plants">Collection</a>
+      <a href="#workshops">Workshops</a>
+      <a href="#contacts">Contacts</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Site language">
+      <a href="../index.html" hreflang="uk" lang="uk" aria-label="UA — українська мова">UA</a>
+      <a href="index.html" aria-current="page" aria-label="EN — English">EN</a>
+    </div>
+    <a class="btn btn--light header__cta" href="#signup" aria-label="Book a tour or workshop">Book now</a>
+    <button type="button" class="btn btn--ghost menu-btn" aria-expanded="false" aria-controls="mobile-nav">
+      <svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg>
+      <span>Menu</span>
+    </button>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Menu" hidden>
+    <a href="#tours">Tours</a>
+    <a href="#plants">Collection</a>
+    <a href="#workshops">Workshops</a>
+    <a href="#contacts">Contacts</a>
+    <a href="#signup">Book a tour or workshop</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ============ 2. Hero ============ -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__grid">
+    <div>
+      <p class="hero__kicker"><svg class="ico" aria-hidden="true"><use href="#i-leaf"/></svg>Botanical garden</p>
+      <h1 class="hero__title" id="hero-title">Blooming <em>Valley</em></h1>
+      <p class="hero__slogan">Nature you can feel</p>
+      <p class="hero__lead">More than two thousand plant species in the open air and under the greenhouse glass: guided tours, rare collections and workshops for all ages.</p>
+      <div class="hero__actions">
+        <a class="btn btn--light" href="#tours">Tours</a>
+        <a class="btn btn--ghost" href="#plants">Collection</a>
+        <a class="btn btn--ghost" href="#workshops">Workshops</a>
+      </div>
+    </div>
+
+    <div class="hero__art" aria-hidden="true">
+      <svg viewBox="0 0 400 420" xmlns="http://www.w3.org/2000/svg">
+        <path d="M40 400V210C40 110 110 40 200 40s160 70 160 170v190Z" fill="rgba(255,255,255,.06)" stroke="rgba(207,224,204,.55)" stroke-width="3"/>
+        <path d="M200 40v360M120 62v338M280 62v338M40 210h320M48 140h304" stroke="rgba(207,224,204,.25)" stroke-width="2" fill="none"/>
+        <circle cx="300" cy="120" r="34" fill="#e8b44a" opacity=".9"/>
+        <g class="sway sway--2">
+          <path d="M120 400c0-80 6-140 18-190" stroke="#6fa56f" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M136 230c-40-10-62-40-60-78 38 6 60 36 60 78Z" fill="#3f7d4e"/>
+          <path d="M126 300c38-14 66-6 84 22-34 16-64 8-84-22Z" fill="#5a9a62"/>
+          <path d="M122 350c-34-4-54-24-58-54 32 2 52 22 58 54Z" fill="#a9c9a4"/>
+        </g>
+        <g class="sway">
+          <path d="M210 400c0-90-4-160-10-220" stroke="#6fa56f" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <path d="M206 300c34-30 70-30 96-6-34 26-66 26-96 6Z" fill="#3f7d4e"/>
+          <path d="M204 340c-30-26-64-26-88-4 30 22 60 24 88 4Z" fill="#5a9a62"/>
+          <g transform="translate(200 172)">
+            <ellipse rx="18" ry="38" fill="#e58aa6" transform="rotate(0) translate(0 -30)"/>
+            <ellipse rx="18" ry="38" fill="#d96f92" transform="rotate(72) translate(0 -30)"/>
+            <ellipse rx="18" ry="38" fill="#e58aa6" transform="rotate(144) translate(0 -30)"/>
+            <ellipse rx="18" ry="38" fill="#d96f92" transform="rotate(216) translate(0 -30)"/>
+            <ellipse rx="18" ry="38" fill="#e58aa6" transform="rotate(288) translate(0 -30)"/>
+            <circle r="16" fill="#e8b44a"/>
+          </g>
+        </g>
+        <g class="sway sway--3">
+          <path d="M290 400c0-60-2-110-6-150" stroke="#6fa56f" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M286 270c26-30 58-34 82-16-26 30-56 34-82 16Z" fill="#a9c9a4"/>
+          <path d="M288 330c-28-22-58-20-78 2 28 20 56 20 78-2Z" fill="#3f7d4e"/>
+          <circle cx="284" cy="244" r="12" fill="#f3d27a"/>
+        </g>
+        <path d="M30 400h340" stroke="rgba(207,224,204,.6)" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2a. Opening hours (animated block; animation in css/site.css) ============ -->
+<section class="hours" aria-label="Opening hours">
+  <div class="container hours__inner">
+    <div class="hours__sprouts" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    <p class="hours__text">
+      <span class="hours__line">The garden is open daily:</span>
+      <span class="hours__line">9:00–20:00, greenhouse until 18:00,</span>
+      <span class="hours__line">children under 7 enter free</span>
+    </p>
+  </div>
+</section>
+
+<!-- ============ 2b. Weather (forecast loaded by js/weather.js) ============ -->
+<section class="section section--sky weather" id="weather" aria-labelledby="weather-title">
+  <div class="container">
+    <div class="head-row">
+      <div class="section__head">
+        <h2 class="section__title" id="weather-title">Weather in the garden</h2>
+        <p class="section__lead">A 5-day forecast for Kyiv — pick the best day for your visit.</p>
+      </div>
+    </div>
+    <div class="weather__grid" id="weather-grid" aria-live="polite" aria-busy="true">
+      <p class="weather__loading">Loading the forecast…</p>
+    </div>
+    <p class="weather__tip" id="weather-tip" hidden></p>
+    <p class="weather__source">Data: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></p>
+  </div>
+</section>
+
+<!-- ============ 3. Tours ============ -->
+<section class="section" id="tours" aria-labelledby="tours-title">
+  <div class="container">
+    <div class="head-row">
+      <div class="section__head">
+        <h2 class="section__title" id="tours-title">Tours</h2>
+        <p class="section__lead">Walks with a botanist who knows the story of every tree. Choose the route that suits you best.</p>
+      </div>
+    </div>
+    <div class="grid">
+
+      <article class="card">
+        <div class="card__top" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-leaf"/></svg>Tour 01</div>
+        <div class="card__body">
+          <h3 class="card__title">The Garden in Four Seasons</h3>
+          <p>An overview route through the most beautiful corners of the garden: the linden alley, the lotus lake, the rose garden and the Japanese garden. In spring we see sakura and magnolias in bloom, in summer the lavender, in autumn the golden ginkgo. The route is a little different every time.</p>
+          <ul class="meta">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><span><span class="meta__label">Duration:</span> 90 minutes</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><span><span class="meta__label">For:</span> everyone aged 7+, comfortable shoes recommended</span></li>
+          </ul>
+          <div class="card__footer">
+            <p class="price"><svg class="ico" aria-hidden="true"><use href="#i-ticket"/></svg><span><span class="meta__label">Price:</span> UAH 250, entry ticket included</span></p>
+            <a class="btn btn--primary btn--block" href="#signup" data-direction="tour-1" aria-label="Book the tour “The Garden in Four Seasons”">Book this tour</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card__top" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-leaf"/></svg>Tour 02</div>
+        <div class="card__body">
+          <h3 class="card__title">Tropics Under Glass</h3>
+          <p>A journey through the greenhouse: palms, banana trees, a coffee tree and an orchid collection that blooms all year round. And at the end, a meeting with carnivorous plants that catch insects right before your eyes.</p>
+          <ul class="meta">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><span><span class="meta__label">Duration:</span> 60 minutes</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><span><span class="meta__label">For:</span> families with children aged 5+</span></li>
+          </ul>
+          <div class="card__footer">
+            <p class="price"><svg class="ico" aria-hidden="true"><use href="#i-ticket"/></svg><span><span class="meta__label">Price:</span> UAH 200, children under 7 free</span></p>
+            <a class="btn btn--primary btn--block" href="#signup" data-direction="tour-2" aria-label="Book the tour “Tropics Under Glass”">Book this tour</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card__top" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-leaf"/></svg>Tour 03</div>
+        <div class="card__body">
+          <h3 class="card__title">A Nature Lesson in the Garden</h3>
+          <p>A programme for school groups: we explore plants through tasks, learn to recognise trees by their leaves and collect a herbarium for the class. We adapt the programme to the pupils’ age and school curriculum.</p>
+          <ul class="meta">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><span><span class="meta__label">Duration:</span> 90 minutes</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><span><span class="meta__label">For:</span> teachers and organisers of groups up to 25</span></li>
+          </ul>
+          <div class="card__footer">
+            <p class="price"><svg class="ico" aria-hidden="true"><use href="#i-ticket"/></svg><span><span class="meta__label">Price:</span> UAH 2,500 per group, accompanying adults free</span></p>
+            <a class="btn btn--primary btn--block" href="#signup" data-direction="tour-3" aria-label="Book the school tour “A Nature Lesson in the Garden”">Book this tour</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. Plant collection ============ -->
+<section class="section section--tint" id="plants" aria-labelledby="plants-title">
+  <div class="container">
+    <div class="head-row">
+      <div class="section__head">
+        <h2 class="section__title" id="plants-title">Collection</h2>
+        <p class="section__lead">The plants people travel from all over the country to see — from sakura to lotus.</p>
+      </div>
+    </div>
+    <div class="grid" id="plants-grid">
+
+      <article class="card">
+        <div class="card__photo"><img src="../images/plant-01.jpg" alt="An alley of blossoming sakura trees with lush pink crowns over a path" width="627" height="489" loading="lazy" decoding="async"></div>
+        <div class="card__body">
+          <h3 class="card__title">Sakura</h3>
+          <p class="card__latin">Prunus serrulata</p>
+          <span class="card__badge"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg>Blooms: April</span>
+          <p>Japanese cherry that turns the alley into a pink cloud for a week or two.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card__photo"><img src="../images/plant-02.jpg" alt="A magnolia branch with large deep purple flowers" width="447" height="447" loading="lazy" decoding="async"></div>
+        <div class="card__body">
+          <h3 class="card__title">Magnolia</h3>
+          <p class="card__latin">Magnolia × soulangeana</p>
+          <span class="card__badge"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg>Blooms: April–May</span>
+          <p>Its flowers open before the leaves appear — and scent the whole garden.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card__photo"><img src="../images/plant-03.jpg" alt="Tree peony bushes with lush pale yellow flowers along a lawn" width="536" height="536" loading="lazy" decoding="async"></div>
+        <div class="card__body">
+          <h3 class="card__title">Tree Peony</h3>
+          <p class="card__latin">Paeonia suffruticosa</p>
+          <span class="card__badge"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg>Blooms: May</span>
+          <p>A shrub that lives for over a hundred years, with flowers as large as a plate.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card__photo"><img src="../images/plant-04.jpg" alt="A miniature moth orchid with pink-purple flowers growing on tree bark among moss" width="516" height="387" loading="lazy" decoding="async"></div>
+        <div class="card__body">
+          <h3 class="card__title">Moth Orchid</h3>
+          <p class="card__latin">Phalaenopsis</p>
+          <span class="card__badge"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Greenhouse</span>
+          <p>Over a hundred varieties of “butterfly” orchids — the collection blooms all year round.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card__photo"><img src="../images/plant-05.jpg" alt="Rows of slender ginkgo trees with bright yellow autumn leaves" width="476" height="476" loading="lazy" decoding="async"></div>
+        <div class="card__body">
+          <h3 class="card__title">Ginkgo</h3>
+          <p class="card__latin">Ginkgo biloba</p>
+          <span class="card__badge"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg>Best in: October</span>
+          <p>A “living fossil”: trees like this grew in the age of the dinosaurs.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card__photo"><img src="../images/plant-06.webp" alt="White and pink lotus flowers and seed pods above large round leaves on a pond" width="640" height="427" loading="lazy" decoding="async"></div>
+        <div class="card__body">
+          <h3 class="card__title">Sacred Lotus</h3>
+          <p class="card__latin">Nelumbo nucifera</p>
+          <span class="card__badge"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg>Blooms: July–August</span>
+          <p>The sacred flower of the East, whose leaves always stay dry and clean.</p>
+        </div>
+      </article>
+
+      <!-- Plants 07–09 are hidden and appear after “Show more plants”. -->
+      <article class="card plant-extra" hidden>
+        <div class="card__photo"><img class="photo--bottom" src="../images/plant-07.webp" alt="A young giant sequoia with a dense green crown on a lawn" width="810" height="1080" loading="lazy" decoding="async"></div>
+        <div class="card__body">
+          <h3 class="card__title">Giant Sequoia</h3>
+          <p class="card__latin">Sequoiadendron giganteum</p>
+          <span class="card__badge"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Conifer park</span>
+          <p>A relative of the largest trees on Earth: in its homeland it grows taller than 80 metres.</p>
+        </div>
+      </article>
+
+      <article class="card plant-extra" hidden>
+        <div class="card__photo"><img src="../images/plant-08.jpg" alt="A round ribbed golden barrel cactus with yellow spines in a greenhouse" width="1200" height="900" loading="lazy" decoding="async"></div>
+        <div class="card__body">
+          <h3 class="card__title">Golden Barrel Cactus</h3>
+          <p class="card__latin">Echinocactus grusonii</p>
+          <span class="card__badge"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Desert greenhouse</span>
+          <p>It grows very slowly: our specimen is more than 40 years old.</p>
+        </div>
+      </article>
+
+      <article class="card plant-extra" hidden>
+        <div class="card__photo"><img src="../images/plant-09.jpg" alt="A lavender bush with purple flower spikes" width="500" height="500" loading="lazy" decoding="async"></div>
+        <div class="card__body">
+          <h3 class="card__title">English Lavender</h3>
+          <p class="card__latin">Lavandula angustifolia</p>
+          <span class="card__badge"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg>Blooms: June–July</span>
+          <p>A purple field whose scent greets you before you reach the gate.</p>
+        </div>
+      </article>
+
+      <!-- Add more plants here with class plant-extra and the hidden attribute:
+           the “Show more plants” button will reveal them (js/plants.js). -->
+    </div>
+    <div class="more">
+      <button type="button" class="btn btn--primary" id="plants-more" aria-controls="plants-grid" aria-disabled="true"
+              data-label-more="Show more plants" data-label-done="All plants shown">
+        <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>
+        <span>All plants shown</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. Workshops ============ -->
+<section class="section" id="workshops" aria-labelledby="workshops-title">
+  <div class="container">
+    <div class="head-row">
+      <div class="section__head">
+        <h2 class="section__title" id="workshops-title">Workshops</h2>
+        <p class="section__lead">Small groups, real soil in your hands and a plant to take home.</p>
+      </div>
+    </div>
+    <div class="grid">
+
+      <article class="card">
+        <div class="card__top" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-flower"/></svg>Workshop 01</div>
+        <div class="card__body">
+          <h3 class="card__title">Floristry for Beginners</h3>
+          <p>We make a bouquet, a table arrangement and a seasonal wreath, and learn to match flowers by colour and care for cut flowers. Flowers and materials are included, and you take your work home.</p>
+          <ul class="meta">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg><span><span class="meta__label">Sessions:</span> 4 meetings, 2 hours each</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><span><span class="meta__label">For:</span> adults, no experience needed</span></li>
+          </ul>
+          <div class="card__footer">
+            <p class="price"><svg class="ico" aria-hidden="true"><use href="#i-ticket"/></svg><span><span class="meta__label">Price:</span> UAH 1,200 per course</span></p>
+            <a class="btn btn--primary btn--block" href="#signup" data-direction="workshop-1" aria-label="Book the workshop “Floristry for Beginners”">Book this workshop</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card__top" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-flower"/></svg>Workshop 02</div>
+        <div class="card__body">
+          <h3 class="card__title">Young Botanist</h3>
+          <p>We grow a plant from a seed, look at leaves under a microscope, collect our own herbarium and keep an observation diary. At the end everyone receives a “Young Botanist” diploma.</p>
+          <ul class="meta">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg><span><span class="meta__label">Sessions:</span> 8 meetings, 1.5 hours each, on Saturdays</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><span><span class="meta__label">For:</span> children aged 7–12</span></li>
+          </ul>
+          <div class="card__footer">
+            <p class="price"><svg class="ico" aria-hidden="true"><use href="#i-ticket"/></svg><span><span class="meta__label">Price:</span> UAH 1,800 per course</span></p>
+            <a class="btn btn--primary btn--block" href="#signup" data-direction="workshop-2" aria-label="Book the workshop “Young Botanist”">Book this workshop</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card__top" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-flower"/></svg>Workshop 03</div>
+        <div class="card__body">
+          <h3 class="card__title">Make Your Own Terrarium</h3>
+          <p>We create a mini garden in a glass jar: moss, succulents and decorative stones. In one evening you’ll make a living decoration for your home that needs almost no care.</p>
+          <ul class="meta">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg><span><span class="meta__label">Sessions:</span> 1 meeting, 2.5 hours</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><span><span class="meta__label">For:</span> ages 12+, parents welcome</span></li>
+          </ul>
+          <div class="card__footer">
+            <p class="price"><svg class="ico" aria-hidden="true"><use href="#i-ticket"/></svg><span><span class="meta__label">Price:</span> UAH 650, all materials included</span></p>
+            <a class="btn btn--primary btn--block" href="#signup" data-direction="workshop-3" aria-label="Book the workshop “Make Your Own Terrarium”">Book this workshop</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6–7. Booking form + Contacts ============ -->
+<section class="section section--tint" id="signup" aria-labelledby="signup-title">
+  <div class="container">
+    <div class="head-row">
+      <div class="section__head">
+        <h2 class="section__title" id="signup-title">Booking</h2>
+        <p class="section__lead">Leave your details — we’ll call you to agree on a date and time.</p>
+      </div>
+    </div>
+    <div class="signup">
+
+      <div class="card">
+        <div class="card__top" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-sprout"/></svg>Request</div>
+        <div class="card__body">
+          <form class="form" id="signup-form" novalidate aria-busy="false"
+                data-msg-direction="Please choose a tour or workshop."
+                data-msg-name="Please enter your name."
+                data-msg-phone="Check the number: +380 XX XXX XX XX"
+                data-label-submit="Send request"
+                data-label-retry="Send request again">
+            <p class="field__hint">All fields are required.</p>
+
+            <div class="field" data-field="direction">
+              <label class="field__label" for="f-direction">Activity</label>
+              <div class="select-wrap">
+                <select class="select" id="f-direction" name="direction" aria-required="true" aria-invalid="false">
+                  <option value="">Choose a tour or workshop</option>
+                  <optgroup label="Tours">
+                    <option value="tour-1">Tour: The Garden in Four Seasons</option>
+                    <option value="tour-2">Tour: Tropics Under Glass</option>
+                    <option value="tour-3">Tour: A Nature Lesson (school group)</option>
+                  </optgroup>
+                  <optgroup label="Workshops">
+                    <option value="workshop-1">Workshop: Floristry for Beginners</option>
+                    <option value="workshop-2">Workshop: Young Botanist</option>
+                    <option value="workshop-3">Workshop: Make Your Own Terrarium</option>
+                  </optgroup>
+                </select>
+                <svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </div>
+              <p class="field__hint" id="f-direction-hint" hidden>Selected from the card — change it if needed.</p>
+            </div>
+
+            <div class="field" data-field="name">
+              <label class="field__label" for="f-name">Name</label>
+              <input class="input" id="f-name" name="name" type="text" autocomplete="name" placeholder="For example, Olena" aria-required="true" aria-invalid="false">
+            </div>
+
+            <div class="field" data-field="phone">
+              <label class="field__label" for="f-phone">Phone</label>
+              <input class="input" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380" aria-required="true" aria-invalid="false" aria-describedby="f-phone-hint">
+              <p class="field__hint" id="f-phone-hint">Format: +380 XX XXX XX XX</p>
+            </div>
+
+            <p class="form__fail" id="f-fail" role="alert" hidden><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><span>We couldn’t send your request. Your details are saved — please try again or call us: <a href="tel:+380440000000">+380 44 000 0000</a>.</span></p>
+
+            <p class="sr-only" role="status" id="f-status"></p>
+            <button type="submit" class="btn btn--primary btn--block" id="f-submit">Send request</button>
+            <button type="button" class="btn btn--primary btn--block" id="f-sending" aria-disabled="true" hidden><svg class="ico" aria-hidden="true"><use href="#i-loader"/></svg><span>Sending your request…</span></button>
+          </form>
+
+          <div id="signup-success" hidden>
+            <div class="success" role="status" tabindex="-1">
+              <svg class="ico ico--lg" aria-hidden="true"><use href="#i-check"/></svg>
+              <div>
+                <p class="success__title">Thank you!</p>
+                <p>We’ll call you shortly.</p>
+              </div>
+            </div>
+            <button type="button" class="btn btn--secondary again" id="signup-again">Send another request</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="contacts" id="contacts">
+        <h3 class="contacts__title">Contacts</h3>
+        <ul class="contacts__list">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span><span class="label">Address</span>1 Sadova St, Kyiv, 01001, Ukraine<br><span class="muted">Main entrance — on the lake side</span></span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><span><span class="label">Opening hours</span>Daily: 9:00–20:00<br><span class="muted">Greenhouse: Tuesday–Sunday, 10:00–18:00</span></span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span><span class="label">Phone</span><a href="tel:+380440000000" aria-label="Call: +380 44 000 0000">+380 44 000 0000</a></span></li>
+        </ul>
+        <figure class="map scheme">
+          <svg viewBox="0 0 520 380" role="img" aria-labelledby="scheme-title scheme-desc" xmlns="http://www.w3.org/2000/svg">
+            <title id="scheme-title">Map of Blooming Valley garden</title>
+            <desc id="scheme-desc">The main entrance is at the bottom of the map, on Sadova Street, next to the lotus lake and the learning centre where workshops take place. From the entrance the linden alley leads to the central square with a fountain. From there paths lead to the magnolia glade and peonies on the left, the Japanese garden, conifer park and greenhouse at the top, the ginkgo alley, cactus greenhouse and rose garden on the right, and the lavender field at the bottom right.</desc>
+
+            <!-- Вулиці навколо саду -->
+            <rect width="520" height="380" rx="20" fill="#efe7d4"/>
+            <path d="M0 368H520" stroke="#e2d4b6" stroke-width="24"/>
+            <path d="M508 0V380" stroke="#e2d4b6" stroke-width="20"/>
+            <text class="scheme__street" x="110" y="373">Sadova St</text>
+            <text class="scheme__street" x="508" y="180" transform="rotate(90 508 180)">Kvitkova St</text>
+
+            <!-- Територія саду -->
+            <path d="M34 30C140 12 360 10 470 26c20 50 22 150 18 230-2 40 2 66-10 86-100 10-340 12-440 4-18-50-22-140-18-220 2-50-2-90 12-96z" fill="#8cc49a" stroke="#6fa77d" stroke-width="3"/>
+
+            <!-- Доріжки -->
+            <g fill="none" stroke="#f6eedb" stroke-linecap="round">
+              <g stroke-width="9">
+                <path d="M255 350c0-40 4-90 5-124"/>
+                <path d="M248 204c-40-20-90-50-130-80"/>
+                <path d="M260 196c0-30-2-60-4-86"/>
+                <path d="M272 204c40-24 90-50 124-74"/>
+                <path d="M276 214c40 4 70 4 96 2"/>
+                <path d="M244 216c-50 4-110-4-150-14"/>
+                <path d="M258 280c50 6 100 12 130 14"/>
+                <path d="M250 336c-40 10-120 12-170 0"/>
+              </g>
+              <g stroke-width="5">
+                <path d="M118 124c40-30 90-40 138-14 48-24 100-20 140 20"/>
+                <path d="M396 130c22 30 22 60 0 86"/>
+                <path d="M412 242c16 18 16 36 0 50"/>
+                <path d="M94 202c-20-30-6-60 24-78"/>
+              </g>
+            </g>
+
+            <!-- Декоративні дерева -->
+            <g fill="#5a9a62">
+              <circle cx="180" cy="60" r="7"/><circle cx="330" cy="44" r="6"/><circle cx="468" cy="240" r="7"/>
+              <circle cx="205" cy="250" r="6"/><circle cx="300" cy="246" r="6"/><circle cx="478" cy="320" r="5"/>
+              <circle cx="44" cy="150" r="6"/><circle cx="470" cy="60" r="5"/>
+            </g>
+            <g fill="#3f7d4e">
+              <circle cx="192" cy="70" r="5"/><circle cx="342" cy="56" r="5"/><circle cx="476" cy="258" r="5"/><circle cx="316" cy="256" r="5"/><circle cx="54" cy="162" r="5"/>
+            </g>
+
+            <!-- Японський сад -->
+            <g class="zone">
+              <title>Japanese garden: sakura trees, a pond and a red bridge</title>
+              <ellipse cx="100" cy="96" rx="62" ry="38" fill="#a8d4ad"/>
+              <ellipse cx="100" cy="108" rx="26" ry="9" fill="#8fcfd9"/>
+              <path d="M76 110c8-14 40-14 48 0" fill="none" stroke="#c8402f" stroke-width="3.5" stroke-linecap="round"/>
+              <g transform="translate(62 100)"><path d="M0 10V0" stroke="#6b4636" stroke-width="2.5"/><circle cx="-5" cy="-3" r="6" fill="#f4a7c0"/><circle cx="5" cy="-4" r="6" fill="#f7b9cd"/><circle cx="0" cy="-9" r="6" fill="#f2a0bb"/></g>
+              <g transform="translate(138 98)"><path d="M0 10V0" stroke="#6b4636" stroke-width="2.5"/><circle cx="-5" cy="-3" r="6" fill="#f4a7c0"/><circle cx="5" cy="-4" r="6" fill="#f7b9cd"/><circle cx="0" cy="-9" r="6" fill="#f2a0bb"/></g>
+              <g transform="translate(100 84)"><path d="M0 10V0" stroke="#6b4636" stroke-width="2.5"/><circle cx="-5" cy="-3" r="6" fill="#f4a7c0"/><circle cx="5" cy="-4" r="6" fill="#f7b9cd"/><circle cx="0" cy="-9" r="6" fill="#f2a0bb"/></g>
+            </g>
+
+            <!-- Хвойний парк -->
+            <g class="zone">
+              <title>Conifer park: giant sequoia, spruces and pines</title>
+              <ellipse cx="256" cy="74" rx="52" ry="32" fill="#7ab486"/>
+              <g fill="#2f6b45">
+                <path transform="translate(226 94)" d="M0 0l-9-18h5l-7-12h6l-5-10h20l-5 10h6l-7 12h5z"/>
+                <path transform="translate(286 94)" d="M0 0l-9-18h5l-7-12h6l-5-10h20l-5 10h6l-7 12h5z"/>
+              </g>
+              <g transform="translate(256 96)"><path d="M0 0v-8" stroke="#8a4b2f" stroke-width="4"/><path d="M0-48l-14 22h6l-10 18h36l-10-18h6z" fill="#1f5a39"/></g>
+            </g>
+
+            <!-- Оранжерея -->
+            <g class="zone">
+              <title>Greenhouse: palms, a coffee tree and orchids</title>
+              <path d="M368 122v-30c0-34 64-34 64 0v30z" fill="#e8f4f1" stroke="#7fa9a0" stroke-width="2.5"/>
+              <path d="M400 62v60M384 68v54M416 68v54M368 98h64" stroke="#b9d3cd" stroke-width="1.5"/>
+              <path d="M386 118c0-10 2-18 4-24m0 0c-8-4-14-2-16 2m16-2c8-4 14-2 16 2" fill="none" stroke="#3f7d4e" stroke-width="2.5" stroke-linecap="round"/>
+              <g fill="#f0a98a"><circle cx="412" cy="110" r="3.5"/><circle cx="418" cy="104" r="3.5"/><circle cx="408" cy="102" r="3.5"/></g>
+            </g>
+
+            <!-- Кактусова оранжерея -->
+            <g class="zone">
+              <title>Cactus greenhouse: golden barrel cactus and other succulents</title>
+              <path transform="translate(4 -10)" d="M432 178v-14c0-22 40-22 40 0v14z" fill="#f6ecd8" stroke="#c9a86a" stroke-width="2"/>
+              <rect x="451" y="146" width="10" height="20" rx="5" fill="#4f8a55"/>
+              <path d="M451 158h-4v-6M461 156h4v-6" fill="none" stroke="#4f8a55" stroke-width="4" stroke-linecap="round"/>
+            </g>
+
+            <!-- Гінкгова алея -->
+            <g class="zone">
+              <title>Ginkgo alley: best in October, when the leaves turn gold</title>
+              <g fill="#e2b43c">
+                <ellipse cx="296" cy="178" rx="5" ry="12"/><ellipse cx="316" cy="166" rx="5" ry="12"/>
+                <ellipse cx="336" cy="154" rx="5" ry="12"/><ellipse cx="356" cy="142" rx="5" ry="12"/>
+              </g>
+            </g>
+
+            <!-- Півонії -->
+            <g class="zone">
+              <title>Peonies: tree peonies, in bloom in May</title>
+              <ellipse cx="165" cy="160" rx="32" ry="20" fill="#a8d4ad"/>
+              <g fill="#3f7d4e"><circle cx="149" cy="164" r="7"/><circle cx="167" cy="156" r="8"/><circle cx="183" cy="166" r="7"/></g>
+              <g fill="#f3d27a"><circle cx="149" cy="160" r="4.5"/><circle cx="167" cy="152" r="5"/><circle cx="183" cy="162" r="4.5"/><circle cx="159" cy="170" r="4"/></g>
+            </g>
+
+            <!-- Магнолієва галявина -->
+            <g class="zone">
+              <title>Magnolia glade: in bloom in April–May</title>
+              <ellipse cx="78" cy="194" rx="40" ry="26" fill="#a8d4ad"/>
+              <g transform="translate(62 198)"><path d="M0 12V0" stroke="#5b4a3a" stroke-width="2.5"/><path d="M-6-2c-4-8 0-14 6-14S10-10 6-2z" fill="#9b2a5e"/><circle cx="-8" cy="4" r="3.5" fill="#b8336f"/><circle cx="8" cy="2" r="3.5" fill="#b8336f"/></g>
+              <g transform="translate(94 192)"><path d="M0 12V0" stroke="#5b4a3a" stroke-width="2.5"/><path d="M-6-2c-4-8 0-14 6-14S10-10 6-2z" fill="#9b2a5e"/><circle cx="-8" cy="4" r="3.5" fill="#b8336f"/><circle cx="8" cy="2" r="3.5" fill="#b8336f"/></g>
+            </g>
+
+            <!-- Розарій -->
+            <g class="zone">
+              <title>Rose garden: roses of many varieties and colours</title>
+              <circle cx="412" cy="216" r="26" fill="#f6d2dc"/>
+              <circle cx="412" cy="216" r="15" fill="none" stroke="#f6eedb" stroke-width="3"/>
+              <g fill="#d64b79"><circle cx="412" cy="194" r="4"/><circle cx="434" cy="216" r="4"/><circle cx="412" cy="238" r="4"/><circle cx="390" cy="216" r="4"/><circle cx="428" cy="200" r="3.5"/><circle cx="396" cy="232" r="3.5"/><circle cx="428" cy="232" r="3.5"/><circle cx="396" cy="200" r="3.5"/></g>
+              <circle cx="412" cy="216" r="5" fill="#c8577a"/>
+            </g>
+
+            <!-- Лавандове поле -->
+            <g class="zone">
+              <title>Lavender field: in bloom in June–July</title>
+              <g transform="rotate(-5 426 306)">
+                <rect x="384" y="286" width="86" height="40" rx="10" fill="#e3d8f3"/>
+                <g stroke="#8e6cc4" stroke-width="4.5" stroke-linecap="round"><path d="M396 296v20M410 296v20M424 296v20M438 296v20M452 296v20"/></g>
+              </g>
+            </g>
+
+            <!-- Озеро з лотосами -->
+            <g class="zone">
+              <title>Lotus lake: in bloom in July–August</title>
+              <path d="M30 280c8-34 80-46 130-30 44 14 46 66 4 80-44 16-112 8-128-18-8-12-8-22-6-32z" fill="#8fcfd9" stroke="#5fa9b8" stroke-width="2"/>
+              <g><circle cx="56" cy="272" r="7" fill="#5a9a62"/><circle cx="58" cy="270" r="3.5" fill="#f3b3c8"/>
+                 <circle cx="168" cy="268" r="7" fill="#5a9a62"/><circle cx="166" cy="266" r="3.5" fill="#f3b3c8"/>
+                 <circle cx="68" cy="320" r="7" fill="#5a9a62"/><circle cx="70" cy="318" r="3.5" fill="#f3b3c8"/>
+                 <circle cx="160" cy="318" r="6" fill="#5a9a62"/></g>
+            </g>
+
+            <!-- Липова алея -->
+            <g class="zone">
+              <title>Linden alley: from the main entrance to the fountain</title>
+              <g fill="#4f8f5a"><circle cx="242" cy="330" r="5"/><circle cx="270" cy="330" r="5"/><circle cx="243" cy="304" r="5"/><circle cx="271" cy="304" r="5"/><circle cx="244" cy="278" r="5"/><circle cx="272" cy="278" r="5"/><circle cx="245" cy="252" r="5"/><circle cx="273" cy="252" r="5"/></g>
+            </g>
+
+            <!-- Фонтан -->
+            <g class="zone">
+              <title>Central square with a fountain</title>
+              <circle cx="260" cy="212" r="16" fill="#f6eedb"/>
+              <circle cx="260" cy="212" r="8" fill="#8fcfd9"/>
+              <circle class="scheme__ripple" cx="260" cy="212" r="8" fill="none" stroke="#5fa9b8" stroke-width="1.5"/>
+            </g>
+
+            <!-- Навчальний центр -->
+            <g class="zone">
+              <title>Learning centre: workshops take place here</title>
+              <path d="M318 312v-14l14-10 14 10v14z" fill="#f6eedb" stroke="#a5835a" stroke-width="2"/>
+              <path d="M314 300l18-14 18 14" fill="none" stroke="#c8577a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="328" y="302" width="8" height="10" fill="#a5835a"/>
+            </g>
+
+            <!-- Компас -->
+            <g transform="translate(24 26)">
+              <circle r="15" fill="#fbf9f3" stroke="#a9c9a4" stroke-width="1.5"/>
+              <path d="M0-11l4 11h-8z" fill="#c8577a"/><path d="M0 11l4-11h-8z" fill="#a9c9a4"/>
+              <text class="scheme__compass" y="-18">N</text>
+            </g>
+
+            <!-- Головний вхід -->
+            <g class="zone">
+              <title>Main entrance from Sadova Street</title>
+              <path d="M255 358v-8" stroke="#c8577a" stroke-width="3"/>
+              <rect x="185" y="357" width="140" height="22" rx="11" fill="#c8577a"/>
+              <text class="scheme__entrance" x="255" y="373">MAIN ENTRANCE</text>
+            </g>
+
+            <!-- Підписи -->
+            <g class="scheme__labels">
+              <text x="114" y="50">JAPANESE GARDEN</text>
+              <text x="256" y="34">CONIFER PARK</text>
+              <text x="400" y="50">GREENHOUSE</text>
+              <text x="458" y="186" class="scheme__small">CACTI</text>
+              <text x="336" y="198" class="scheme__small">GINKGO ALLEY</text>
+              <text x="165" y="196" class="scheme__small">PEONIES</text>
+              <text x="78" y="236">MAGNOLIAS</text>
+              <text x="412" y="262">ROSE GARDEN</text>
+              <text x="428" y="310">LAVENDER</text>
+              <text x="108" y="298" class="scheme__small">LOTUS LAKE</text>
+              <text x="222" y="290" class="scheme__small" transform="rotate(-90 222 290)">LINDEN ALLEY</text>
+              <text x="336" y="334" class="scheme__small">WORKSHOPS</text>
+            </g>
+          </svg>
+        </figure>
+        <a class="btn btn--secondary" href="https://www.google.com/maps/dir/?api=1&amp;destination=%D0%B2%D1%83%D0%BB.+%D0%A1%D0%B0%D0%B4%D0%BE%D0%B2%D0%B0+1+%D0%9A%D0%B8%D1%97%D0%B2" target="_blank" rel="noopener" aria-describedby="route-hint" style="align-self: flex-start">
+          <svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>
+          <span>Get directions to the garden</span>
+        </a>
+        <p class="field__hint" id="route-hint">The map opens in a new tab.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ 8. Footer ============ -->
+<footer class="footer">
+  <div class="footer__inner">
+    <a class="logo" href="#top" aria-label="Blooming Valley Botanical Garden — back to top">
+      <svg class="ico ico--lg" aria-hidden="true"><use href="#i-sprout"/></svg>
+      <span>Blooming Valley</span>
+    </a>
+    <div class="footer__contacts">
+      <span>1 Sadova St, Kyiv</span>
+      <a href="tel:+380440000000" aria-label="Call: +380 44 000 0000">+380 44 000 0000</a>
+      <span>Daily: 9:00–20:00</span>
+    </div>
+    <div class="lang" role="group" aria-label="Site language">
+      <a href="../index.html" hreflang="uk" lang="uk" aria-label="UA — українська мова">UA</a>
+      <a href="index.html" aria-current="page" aria-label="EN — English">EN</a>
+    </div>
+    <p class="footer__copy">© 2026 Blooming Valley Botanical Garden</p>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
