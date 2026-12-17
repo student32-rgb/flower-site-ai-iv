@@ -21,6 +21,8 @@ p { margin: 0 0 var(--space-3); }
 p:last-child { margin-bottom: 0; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
 main:focus { outline: none; }
+/* На темно-зеленому фоні рожева обвідка мало помітна (2.3:1) — там вона світло-зелена (від 5:1) */
+.header :focus-visible, .hero :focus-visible, .footer :focus-visible { outline-color: var(--leaf-soft); }
 [hidden] { display: none !important; }
 
 .ico { width: 20px; height: 20px; flex: none; }
@@ -205,7 +207,7 @@ main:focus { outline: none; }
 .card__latin { font-family: var(--font-serif); font-style: italic; color: var(--ink-muted); margin-bottom: var(--space-2); }
 .card__badge {
   display: inline-flex; align-items: center; gap: var(--space-1); align-self: flex-start;
-  font-size: 14px; font-weight: 700; color: var(--blossom);
+  font-size: 14px; font-weight: 700; color: var(--blossom-deep);
   background: #f8e6ec; border-radius: var(--radius-pill); padding: 2px 12px; margin-bottom: var(--space-3);
 }
 .card__footer { margin-top: auto; padding-top: var(--space-5); display: flex; flex-direction: column; gap: var(--space-4); }
@@ -238,51 +240,55 @@ main[data-sky="snow"]    { --sky-a: #34557d; --sky-b: #7896ba; }
 main[data-sky="storm"]   { --sky-a: #221f3d; --sky-b: #4a3f6e; }
 .section--sky {
   position: relative; color: #fff; /* без overflow:hidden — анімацію обрізає сам .weather__fx; так немає шва зверху */
-  background: linear-gradient(180deg, var(--sky-a) 0%, var(--sky-b) 100%);
+  /* Верхні 30% — суцільний --sky-a: там заголовок і вступ, білий текст на ньому має контраст від 5:1 */
+  background: linear-gradient(180deg, var(--sky-a) 0%, var(--sky-a) 30%, var(--sky-b) 100%);
 }
 .section--sky > .container { position: relative; z-index: 1; }
 .section--sky .section__title { color: #fff; }
-.section--sky .section__lead { color: rgba(255,255,255,.85); }
+.section--sky .section__lead { color: #fff; }
 .section--sky a { color: #fff; }
 .section--sky :focus-visible { outline-color: #fff; }
 
 /* Розкладка: велика картка «Зараз» + наступні дні */
 .weather__grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: var(--space-5); align-items: stretch; }
 .weather__now, .weather__day, .weather__loading, .weather__error, .weather__tip {
-  background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28);
+  /* Картка тонована кольором неба на 85%: білий текст на ній має контраст від 4.5:1 за будь-якої погоди (WCAG AA).
+     Тому весь текст у картках суцільно білий, а другорядне відрізняється розміром, не прозорістю. */
+  background: rgba(0,0,0,.3); background: color-mix(in srgb, var(--sky-a) 85%, transparent);
+  border: 1px solid rgba(255,255,255,.28);
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
   border-radius: var(--radius-lg); text-shadow: 0 1px 2px rgba(0,0,0,.15);
 }
 .weather__now { display: flex; flex-direction: column; padding: var(--space-6); }
 .weather__now-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-2); }
 .weather__now-title { color: #fff; font-size: 22px; }
-.weather__now-date { margin: 0; color: rgba(255,255,255,.8); font-size: 15px; }
+.weather__now-date { margin: 0; color: #fff; font-size: 15px; }
 .weather__now-main { display: flex; align-items: center; gap: var(--space-5); margin: var(--space-5) 0 var(--space-2); }
 .weather__now-icon { width: 96px; height: 96px; flex: none; color: #fff; animation: float 4s ease-in-out infinite; }
 .weather__now-icon--clear, .weather__now-icon--partly { color: #ffd76a; }
 .weather__now-icon--clear { animation: spin 24s linear infinite; }
 .weather__now-temp { margin: 0; font: 500 clamp(64px, 9vw, 96px)/1 var(--font-serif); letter-spacing: -.02em; }
 .weather__now-desc { margin: 0; font-size: 22px; font-weight: 700; }
-.weather__now-range { margin: var(--space-1) 0 0; color: rgba(255,255,255,.85); white-space: pre; }
+.weather__now-range { margin: var(--space-1) 0 0; color: #fff; white-space: pre; }
 .weather__stats {
   list-style: none; margin: auto 0 0; padding: var(--space-5) 0 0;
   display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-3) var(--space-5);
 }
 .weather__stats li { display: flex; flex-direction: column; padding-top: var(--space-3); border-top: 1px solid rgba(255,255,255,.25); }
-.weather__stat-label { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: rgba(255,255,255,.75); }
+.weather__stat-label { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: #fff; }
 .weather__stat-value { font-size: 22px; font-weight: 700; }
 
 .weather__days { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-4); }
 .weather__day { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; padding: var(--space-4) var(--space-3); }
 .weather__name { color: #fff; font-size: 20px; }
-.weather__date { margin: 0; font-size: 13px; color: rgba(255,255,255,.75); }
+.weather__date { margin: 0; font-size: 13px; color: #fff; }
 .weather__icon { width: 46px; height: 46px; margin: var(--space-2) 0 var(--space-1); color: #fff; }
 .weather__icon--clear, .weather__icon--partly { color: #ffd76a; }
 .weather__desc { margin: 0; font-size: 14px; font-weight: 700; }
 .weather__temp { display: flex; gap: var(--space-2); align-items: baseline; margin: var(--space-1) 0 0; }
 .weather__max { font: 600 26px/1 var(--font-serif); }
-.weather__min { color: rgba(255,255,255,.7); font-size: 17px; }
-.weather__rain { display: flex; align-items: center; gap: 4px; margin: var(--space-1) 0 0; font-size: 14px; color: rgba(255,255,255,.85); }
+.weather__min { color: #fff; font-size: 17px; }
+.weather__rain { display: flex; align-items: center; gap: 4px; margin: var(--space-1) 0 0; font-size: 14px; color: #fff; }
 .weather__rain .ico { width: 15px; height: 15px; }
 
 .weather__loading, .weather__error {
@@ -292,7 +298,11 @@ main[data-sky="storm"]   { --sky-a: #221f3d; --sky-b: #4a3f6e; }
 .weather__tip { display: flex; align-items: flex-start; gap: var(--space-2); margin: var(--space-5) 0 0; padding: var(--space-4) var(--space-5); font-weight: 600; border-radius: var(--radius-md); }
 .weather__tip .ico { margin-top: 4px; color: #c8f0c0; }
 .weather__tip a { white-space: nowrap; }
-.weather__source { margin: var(--space-3) 0 0; font-size: 13px; color: rgba(255,255,255,.75); }
+/* Підпис джерела лежить на світлому низу градієнта — даємо йому таку саму підкладку, як у карток */
+.weather__source {
+  display: inline-block; margin: var(--space-3) 0 0; padding: 2px var(--space-3); border-radius: var(--radius-pill);
+  font-size: 13px; color: #fff; background: rgba(0,0,0,.3); background: color-mix(in srgb, var(--sky-a) 85%, transparent);
+}
 
 /* Анімація неба: краплі, сніжинки, хмари, сонце (див. js/weather.js) */
 /* top: 6px — край анімованого шару не має збігатися з межею блоку, інакше на екранах 125–150% видно світлий шов */
@@ -325,7 +335,7 @@ main[data-sky="storm"]   { --sky-a: #221f3d; --sky-b: #4a3f6e; }
   background: var(--bg); border: 2px solid var(--line); border-radius: var(--radius-sm);
   transition: border-color .2s, background-color .2s;
 }
-.input:hover, .select:hover { border-color: var(--leaf-soft); }
+.input:hover, .select:hover { border-color: var(--ink-muted); }
 .input:focus, .select:focus { outline: none; border-color: var(--leaf); background: var(--surface); box-shadow: 0 0 0 4px rgba(63, 125, 78, .18); }
 .input[readonly] { background: var(--tint); }
 .select-wrap { position: relative; }
@@ -365,9 +375,9 @@ main[data-sky="storm"]   { --sky-a: #221f3d; --sky-b: #4a3f6e; }
   paint-order: stroke; stroke: rgba(255, 255, 255, .85); stroke-width: 3.5px; stroke-linejoin: round;
 }
 .scheme__labels .scheme__small { font-size: 13.5px; }
-.scheme__street { font-size: 13px; font-weight: 700; font-style: italic; fill: #8a7550; }
+.scheme__street { font-size: 13px; font-weight: 700; font-style: italic; fill: #6e5a38; }
 .scheme__entrance { font-size: 13px; font-weight: 800; letter-spacing: .04em; fill: #fff; }
-.scheme__compass { font-size: 10px; font-weight: 800; fill: var(--blossom); }
+.scheme__compass { font-size: 10px; font-weight: 800; fill: var(--blossom-deep); }
 /* Підказка з назвою зони при наведенні; зона трохи світлішає */
 .scheme .zone { cursor: help; transition: filter .2s; }
 .scheme .zone:hover { filter: brightness(1.08) saturate(1.1); }
